@@ -290,7 +290,7 @@ function foot_html() {
        . 'PHP1ファイルとSQLite1本を自分のサーバーに置き、自分の地域の葬祭費や窓口の課名を足して使えます。'
        . 'ソースコード（MIT）と手続きデータ同梱。</p>';
     echo '<p class="src">名古屋市内の会社なら、<a href="https://exbridge.jp/ai-it-komon.html?ref=kacnavi">AI-IT顧問契約</a>'
-       . '（月15時間・税別150,000円）の期間中に構築できる商品は、商品代金をいただかず当社が設置まで行います。'
+       . '（月16時間・税別160,000円）の期間中に構築できる商品は、商品代金をいただかず当社が設置まで行います。'
        . 'ソースコードごと御社の資産として残ります。</p>';
     echo '</div></footer></body></html>';
 }
@@ -753,7 +753,7 @@ if ($path === '/about') {
                                 . '入力された故人の情報は、どこにも送りません。');
     echo '<div class="panel quiet"><h3 style="margin-top:0">当社に作らせることもできます</h3>';
     echo '<p>名古屋市内の会社なら、<a href="https://exbridge.jp/ai-it-komon.html?ref=kacnavi-about">AI-IT顧問契約</a>'
-       . '（月15時間・税別150,000円）の期間中に構築できる商品は、商品代金をいただかず当社が設置まで行います。'
+       . '（月16時間・税別160,000円）の期間中に構築できる商品は、商品代金をいただかず当社が設置まで行います。'
        . 'ご相談は<a href="https://exbridge.jp/">株式会社エクスブリッジ</a>へ。</p></div>';
     foot_html();
     exit;
