@@ -412,6 +412,9 @@ function table_html($rows, $show_where = true) {
     echo '</table></div>';
 }
 
+// AI の窓口（kacnavi_mcp.php）から部品として読み込まれたときは、ここで止める（画面は出さない）
+if (defined('KACNAVI_AS_LIBRARY')) { return; }
+
 // ---- ルーティング ---------------------------------------------------------
 $path = isset($_SERVER['PATH_INFO']) ? $_SERVER['PATH_INFO'] : '/';
 $path = rtrim($path, '/');

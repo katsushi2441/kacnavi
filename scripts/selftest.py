@@ -26,7 +26,9 @@ PHP = os.path.join(ROOT, "php", "kacnavi.php")
 # 条件を1つも選んでいない扱いになり、絞り込みの検査が全部すり抜ける（2026-09-24 実測）。
 # 本番と同じ経路で見るために、組み込みサーバーを立てて HTTP で叩く。
 _SRV = None
-_PORT = 18394
+# 決め打ちにしない（18394 は後から別のサービスが使うようになり、検査が全部落ちた・2026-12-05）。空いている番号を毎回探す
+import socket as _socket
+_PORT = next(p for p in range(18300, 18400) if _socket.socket().connect_ex(("127.0.0.1", p)) != 0)
 
 
 def _server():

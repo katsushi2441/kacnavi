@@ -26,6 +26,7 @@ def main() -> int:
         (ROOT / "php" / "LICENSE", "LICENSE"),
         (ROOT / "php" / "README.md", "README.md"),
         (ROOT / "php" / "kacnavi.php", "kacnavi.php"),
+        (ROOT / "php" / "kacnavi_mcp.php", "kacnavi_mcp.php"),
         (data / "kacnavi.sqlite", "kacnavi_data/kacnavi.sqlite"),
         (data / ".htaccess", "kacnavi_data/.htaccess"),
         (ROOT / "outputs" / "kacnavi_1200x630.png", "images/ogp/kacnavi.png"),
