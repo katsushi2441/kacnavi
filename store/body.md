@@ -86,4 +86,4 @@ python3 scripts/selftest.py       # 画面を実際に叩いて中身を見る�
 
 ■ 同梱
 
-kacnavi.php ／ kacnavi_data/kacnavi.sqlite ／ 手続きデータ（procedures.json）／ データ取得・検算・自己テストのPython ／ OGP画像 ／ README ／ LICENSE（MIT）／ データの出どころと踏んだ罠の記録（docs/DATA.md）
+kacnavi.php ／ kacnavi_mcp.php（AI の窓口）／ kacnavi_data/kacnavi.sqlite ／ 手続きデータ（procedures.json）／ データ取得・検算・自己テストのPython ／ OGP画像 ／ README ／ LICENSE（MIT）／ データの出どころと踏んだ罠の記録（docs/DATA.md）
