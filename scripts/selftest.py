@@ -28,7 +28,7 @@ PHP = os.path.join(ROOT, "php", "kacnavi.php")
 _SRV = None
 # 決め打ちにしない（18394 は後から別のサービスが使うようになり、検査が全部落ちた・2026-12-05）。空いている番号を毎回探す
 import socket as _socket
-_PORT = next(p for p in range(18300, 18400) if _socket.socket().connect_ex(("127.0.0.1", p)) != 0)
+_PORT = next(p for p in list(range(18300, 18400)) + list(range(18400, 18500)) if _socket.socket().connect_ex(("127.0.0.1", p)) != 0)
 
 
 def _server():

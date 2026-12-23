@@ -229,9 +229,13 @@ function head_html($title, $desc, $canon, $ld_extra = null) {
        . 'footer{border-top:1px solid var(--line);padding:24px 0 48px;background:#fff}'
        . '@media(max-width:520px){h1{font-size:22px}body{font-size:15.5px}}'
        . '</style>';
+    // アクセス計測は当社の公開先でだけ読む（配布版を置いたサイトからは当社へ通信しない）。
+    // 故人の状況（c=）と文章（q=）はページの住所に入るので、送るのはパスまで（? 以降は送らない）。
+    if (($_SERVER['HTTP_HOST'] ?? '') === 'kurage.exbridge.jp') {
     echo '<script>(function(){var s=document.createElement("script");s.src="https://kurage.exbridge.jp/simpletrack.php?url='
-       . '"+encodeURIComponent(location.href)+"&ref="+encodeURIComponent(document.referrer);s.async=true;'
+       . '"+encodeURIComponent(location.origin+location.pathname)+"&ref="+encodeURIComponent(document.referrer);s.async=true;'
        . 'document.head.appendChild(s)})();</script>';
+    }
     $graph = array(
         array('@type' => 'WebApplication', 'name' => $SITE, 'alternateName' => $SUB,
               'url' => $BASE . '/', 'applicationCategory' => 'GovernmentApplication',
@@ -815,7 +819,7 @@ echo '<form class="panel" method="get" action="' . h($SELF) . '/">';
 echo '<details' . ($sel ? ' open' : '') . '><summary style="cursor:pointer;font-weight:700;font-size:17px;list-style:none">'
    . '▸ 故人の状況をえらぶ（' . count($valid) . '項目）— 当てはまらない手続きが消えます</summary>';
 echo '<p class="src" style="margin:10px 0 4px">当てはまるものにチェックを入れてください。'
-   . 'わからないものは空のままで大丈夫です（そのときは「要るかもしれない手続き」として残ります）。'
+   . '迷う項目は選んでおいてください（1つでも選ぶと、選ばなかった項目が要る手続きは表から外れます。何も選ばなければ全部を表示します）。'
    . '入力はこのサーバーの中だけで処理され、どこにも送りません。</p>';
 // **文章で書いてもらう道も残す。** チェックボックス37個を上から読むのは、
 // 葬儀の前後にはつらい。書いたほうが早い人のために、そのまま書ける欄を置く。
